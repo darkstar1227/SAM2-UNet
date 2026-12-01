@@ -56,3 +56,7 @@ Please cite the following paper and star this project if you use this repository
 
 ## Acknowledgement
 [segment anything 2](https://github.com/facebookresearch/segment-anything-2)
+
+## Training safeguards (this fork)
+`train.py` accepts optional flags from `train_utils.py`; all are off by default, so the original behavior is unchanged:
+`--warmup_epochs`, `--lr_schedule {cosine,poly,step,sgdr,onecycle}`, `--min_lr`, `--sgdr_t0`, `--clip_grad`, `--skip_nonfinite` (skip batches with NaN/inf loss or gradient), `--amp bf16` (loss kept in fp32), `--seed`. The learning rate is printed with the loss.
